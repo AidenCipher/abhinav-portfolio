@@ -10,8 +10,10 @@ import { leverage } from '@/lib/metrics'
 import { workExperience } from '@/lib/work'
 import { skills } from '@/lib/profile'
 
+// No title: the layout's default ("Abhinav Rotti") applies. The layout's
+// "%s | Abhinav Rotti" template only reaches child routes, so a title here
+// would show bare — that is how the tab ended up reading "Home".
 export const metadata: Metadata = {
-  title: 'Home',
   description:
     'Project Manager and operations strategist. Lean Six Sigma Green Belt working across process improvement, delivery, and automation.',
 }
