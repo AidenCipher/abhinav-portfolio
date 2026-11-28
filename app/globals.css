@@ -62,6 +62,60 @@
     animation: lever-pulse 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
   }
 
+  /* A dot travelling along each link of the Quiz Arena pipeline. Positioned
+     here rather than with utilities so the vertical breakpoints below can
+     take over without fighting specificity. */
+  .pipe-dot {
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    animation: pipe-travel 1.8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  }
+
+  /* Matches the breakpoints where the pipeline stacks (see BuiltCard). */
+  @media (max-width: 639px), (min-width: 768px) and (max-width: 1023px) {
+    .pipe-dot {
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      animation-name: pipe-travel-v;
+    }
+  }
+
+  @keyframes pipe-travel-v {
+    0% {
+      top: 0;
+      opacity: 0;
+    }
+    15% {
+      opacity: 1;
+    }
+    85% {
+      opacity: 1;
+    }
+    100% {
+      top: calc(100% - 0.375rem);
+      opacity: 0;
+    }
+  }
+
+  @keyframes pipe-travel {
+    0% {
+      left: 0;
+      opacity: 0;
+    }
+    15% {
+      opacity: 1;
+    }
+    85% {
+      opacity: 1;
+    }
+    100% {
+      left: calc(100% - 0.375rem);
+      opacity: 0;
+    }
+  }
+
   @keyframes lever-pulse {
     0% {
       transform: scale(1);

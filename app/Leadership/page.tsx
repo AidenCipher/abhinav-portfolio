@@ -3,12 +3,13 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import MaskReveal from '@/components/motion/MaskReveal'
 import SplitText from '@/components/motion/SplitText'
-import { leadership } from '@/lib/profile'
+import BuiltCard from '@/components/BuiltCard'
+import { built, leadership } from '@/lib/profile'
 
 export const metadata: Metadata = {
   title: 'Leadership',
   description:
-    'Festival operations, team leadership, and technical mentorship across Christ University and DBIT.',
+    'Festival operations, team leadership, and technical mentorship across Christ University and DBIT — and the things I have built.',
 }
 
 export default function Leadership() {
@@ -61,8 +62,41 @@ export default function Leadership() {
                 </li>
               ))}
             </ul>
+
+            {item.link && (
+              <a
+                href={item.link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-5 inline-flex w-fit items-center gap-2 text-eyebrow uppercase text-paper underline decoration-paper/30 underline-offset-4 transition-colors hover:decoration-signal"
+              >
+                {item.link.label}
+                <span aria-hidden>↗</span>
+                <span className="sr-only">(opens in a new tab)</span>
+              </a>
+            )}
           </article>
         ))}
+      </section>
+
+      {/* Built — things shipped, as distinct from the roles above */}
+      <section className="mt-32">
+        <div className="mb-12 flex items-baseline justify-between">
+          <div>
+            <p className="text-eyebrow uppercase text-muted mb-6">(Built)</p>
+            <h2 className="text-headline font-medium">
+              <SplitText text="Things I've shipped" />
+            </h2>
+          </div>
+          <span className="text-eyebrow uppercase text-muted">
+            ({String(built.length).padStart(2, '0')})
+          </span>
+        </div>
+        <div className="grid md:grid-cols-2 gap-6">
+          {built.map((project, i) => (
+            <BuiltCard key={project.name} project={project} index={i} />
+          ))}
+        </div>
       </section>
 
       <section className="border-t border-paper/15 mt-24 pt-16">

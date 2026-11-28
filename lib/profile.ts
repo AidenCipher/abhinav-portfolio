@@ -60,15 +60,17 @@ export interface LeadershipItem {
   org: string
   description: string
   tags: string[]
+  link?: { href: string; label: string }
 }
 
 export const leadership: LeadershipItem[] = [
   {
     role: 'Head Point of Contact',
-    org: 'Ushus 2026 Management Fest',
+    org: "USHUS '26 · IMPERIUM",
     description:
-      "Leading core execution for Christ University's premier management fest — end-to-end planning, strategic operations, and cross-functional team coordination at scale.",
+      "Led core execution for Christ University's national management fest — end-to-end planning, operations, and cross-functional coordination. Over two days it drew 867 participants from 60 colleges across 22+ cities, competing in ten events.",
     tags: ['Operations Strategy', 'Event Management', 'Team Leadership'],
+    link: { href: 'https://ushus-2026.vercel.app/', label: 'Fest website' },
   },
   {
     role: 'Head Point of Contact',
@@ -137,4 +139,45 @@ export const certifications = [
   'Leadership Retreat, Outbound Training',
   'AI: Constraint Satisfaction (NPTEL – Swayam)',
   'Artificial Intelligence (AI) for Management (NPTEL – Swayam)',
+]
+
+export interface BuiltProject {
+  name: string
+  kind: string
+  href: string
+  hrefLabel: string
+  summary: string
+  detail: string
+  /** Short, scannable facts. Only what the live site itself states. */
+  facts: string[]
+  tags: string[]
+  /** Renders the prompt → JSON → live quiz pipeline graphic. */
+  pipeline?: string[]
+}
+
+export const built: BuiltProject[] = [
+  {
+    name: "USHUS '26 · IMPERIUM",
+    kind: 'Event website',
+    href: 'https://ushus-2026.vercel.app/',
+    hrefLabel: 'ushus-2026.vercel.app',
+    summary:
+      "The official site for Christ University's national management fest, which I also led as Head Point of Contact.",
+    detail:
+      'Carries the IMPERIUM theme, the ten events with their formats and prize money, and the post-fest recap.',
+    facts: ['867 participants', '60 colleges', '22+ cities', '10 events', '₹2.41 lakh prize pool'],
+    tags: ['Next.js', 'Vercel', 'Event Operations'],
+  },
+  {
+    name: 'Quiz Arena',
+    kind: 'Web app',
+    href: 'https://quiz-arena.abhinavrotti.workers.dev/',
+    hrefLabel: 'quiz-arena.abhinavrotti.workers.dev',
+    summary: 'A live multiplayer quiz for classrooms and game nights.',
+    detail:
+      "Hosts build a quiz by pasting a ready-made prompt into Claude or any other LLM, which returns it as JSON to load straight in. Players join from their phones with a game PIN.",
+    facts: ['Any LLM writes the quiz', 'No app to install', 'No sign-up for players', 'Free'],
+    tags: ['LLM Workflow', 'Real-time', 'Cloudflare Workers'],
+    pipeline: ['Prompt', 'JSON', 'Live quiz'],
+  },
 ]
