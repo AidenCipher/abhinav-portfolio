@@ -4,6 +4,7 @@ import Link from 'next/link'
 import MaskReveal from '@/components/motion/MaskReveal'
 import SplitText from '@/components/motion/SplitText'
 import ScrollWords from '@/components/motion/ScrollWords'
+import LeverSequence from '@/components/motion/LeverSequence'
 import MetricCounter from '@/components/motion/MetricCounter'
 import { metrics } from '@/lib/metrics'
 import { workExperience } from '@/lib/work'
@@ -59,6 +60,8 @@ export default function Home() {
           <span className="text-eyebrow uppercase text-muted">Bengaluru, India</span>
         </div>
       </section>
+
+      <LeverSequence />
 
       {/* Selected work */}
       <section className="content-width py-24 mt-20">
