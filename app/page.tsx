@@ -33,7 +33,9 @@ export default function Home() {
                 masks are sized for one line each. */}
             <h1 className="text-[clamp(1.65rem,8.2vw,3.25rem)] lg:text-[clamp(2.5rem,4.6vw,4rem)] leading-[0.95] tracking-[-0.04em] font-medium">
               <MaskReveal>I&rsquo;m Abhinav Rotti,</MaskReveal>
-              <MaskReveal delay={0.08}>I find the leverage points</MaskReveal>
+              <MaskReveal delay={0.08}>
+                I find the <span className="leverage-mark text-signal">leverage points</span>
+              </MaskReveal>
               <MaskReveal delay={0.16}>in complex operations.</MaskReveal>
             </h1>
           </div>
@@ -129,6 +131,7 @@ export default function Home() {
         <ScrollWords
           text="Operations is the strategic, the intentional, and often the invisible work of finding leverage points — the few interventions that create disproportionate outcomes across complex systems."
           className="text-headline font-medium max-w-5xl"
+          highlight={['leverage', 'points']}
         />
       </section>
 
