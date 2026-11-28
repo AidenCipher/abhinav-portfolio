@@ -255,7 +255,9 @@ function Intro() {
   return (
     <>
       <p className="text-eyebrow uppercase text-muted mb-6">(How leverage works)</p>
-      <h2 className="text-headline font-medium mb-6 lg:mb-10 max-w-xl">
+      {/* Short screens (a 1366x768 laptop leaves ~650px of viewport) would push
+          the pinned frame under the nav, so the headline steps down there. */}
+      <h2 className="text-headline [@media(max-height:760px)]:text-[clamp(1.75rem,3.6vw,3rem)] font-medium mb-6 lg:mb-10 max-w-xl">
         Small input. <span className="text-signal">Outsized outcome.</span>
       </h2>
     </>
@@ -293,7 +295,7 @@ export default function LeverSequence() {
 
   return (
     <section ref={section} className="relative h-[280vh]">
-      <div className="sticky top-0 h-screen flex items-center overflow-hidden pt-24 lg:pt-0">
+      <div className="sticky top-0 h-screen flex items-center overflow-hidden pt-24 lg:pt-20">
         <div className="content-width w-full grid lg:grid-cols-[1fr_1.15fr] gap-4 lg:gap-12 items-center">
           <div>
             <Intro />

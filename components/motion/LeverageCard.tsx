@@ -44,7 +44,7 @@ function BarVisual({
     <div>
       <div className="flex items-baseline justify-between mb-3">
         <span className="text-eyebrow uppercase text-muted">{v.caption}</span>
-        <motion.span className="text-lg font-medium tabular-nums text-paper">
+        <motion.span aria-hidden className="text-lg font-medium tabular-nums text-paper">
           {readout}
         </motion.span>
       </div>
@@ -99,7 +99,7 @@ function MergeVisual({
     <div>
       <div className="flex items-baseline justify-between mb-3">
         <span className="text-eyebrow uppercase text-muted">{v.caption}</span>
-        <motion.span className="text-lg font-medium tabular-nums text-paper">
+        <motion.span aria-hidden className="text-lg font-medium tabular-nums text-paper">
           {readout}
         </motion.span>
       </div>
@@ -172,7 +172,7 @@ function ScanVisual({
     <div>
       <div className="flex items-baseline justify-between mb-3">
         <span className="text-eyebrow uppercase text-muted">{v.caption}</span>
-        <motion.span className="text-lg font-medium tabular-nums text-paper">
+        <motion.span aria-hidden className="text-lg font-medium tabular-nums text-paper">
           {readout}
         </motion.span>
       </div>
