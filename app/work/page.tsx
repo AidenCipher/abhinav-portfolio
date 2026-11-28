@@ -56,7 +56,7 @@ export default function Work() {
             </p>
 
             {experience.highlight && (
-              <p className="border-l-2 border-signal pl-5 py-1 text-signal text-lg font-medium max-w-2xl mb-12">
+              <p className="border-l-2 border-signal pl-5 py-1 text-paper text-lg font-medium max-w-2xl mb-12">
                 {experience.highlight}
               </p>
             )}
@@ -85,7 +85,14 @@ export default function Work() {
                   <p className="text-muted leading-relaxed mb-4">
                     {project.description}
                   </p>
-                  <p className="text-signal">{project.outcome}</p>
+                  <p className="text-paper">
+                    {/* Blue body text is 3.75:1 and fails AA at this size; the
+                        arrow keeps the accent as a graphic, which needs only 3:1. */}
+                    <span className="text-signal" aria-hidden>
+                      →{' '}
+                    </span>
+                    {project.outcome}
+                  </p>
                 </li>
               ))}
             </ul>
