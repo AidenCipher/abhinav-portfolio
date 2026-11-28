@@ -28,12 +28,14 @@
     overflow: hidden;
   }
 
-  /* Both elements need this. With overflow-x only on body, the value
-     propagates to the viewport instead of clipping, and the marquee tracks
-     leave the page scrollable ~20px sideways on narrow screens. */
+  /* Both elements need this. With it on body alone the value propagates to
+     the viewport instead of clipping, and wide tracks leave the page
+     scrollable sideways on narrow screens.
+     clip, not hidden: hidden on both turns body into a scroll container that
+     never scrolls, and position: sticky then has nothing to pin against. */
   html,
   body {
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   body {
