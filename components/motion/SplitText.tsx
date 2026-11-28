@@ -1,7 +1,8 @@
 'use client'
 
-import { motion, useInView, useReducedMotion } from 'framer-motion'
+import { motion, useInView } from 'framer-motion'
 import { useRef } from 'react'
+import { useReducedMotionSafe } from './useReducedMotionSafe'
 
 /**
  * Per-character stagger. Whitespace is preserved as non-breaking spans so
@@ -20,7 +21,7 @@ export default function SplitText({
 }) {
   const ref = useRef<HTMLSpanElement>(null)
   const inView = useInView(ref, { once: true, amount: 0.1 })
-  const reduce = useReducedMotion()
+  const reduce = useReducedMotionSafe()
   const chars = Array.from(text)
 
   // Skip the per-character stagger entirely; a screen reader already gets the

@@ -5,12 +5,12 @@ import {
   motion,
   useMotionValue,
   useMotionValueEvent,
-  useReducedMotion,
   useScroll,
   useTransform,
 } from 'framer-motion'
 import { useEffect, useId, useRef } from 'react'
 import type { Leverage, LeverageVisual } from '@/lib/metrics'
+import { useReducedMotionSafe } from './useReducedMotionSafe'
 
 /**
  * Intervention → outcome, with a before/after graphic scrubbed by the card's
@@ -201,7 +201,7 @@ export default function LeverageCard({
   item: Leverage
   index: number
 }) {
-  const reduce = useReducedMotion()
+  const reduce = useReducedMotionSafe()
   const ref = useRef<HTMLElement>(null)
   const { scrollYProgress } = useScroll({
     target: ref,

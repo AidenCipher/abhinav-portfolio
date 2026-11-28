@@ -1,7 +1,8 @@
 'use client'
 
-import { animate, useInView, useReducedMotion } from 'framer-motion'
+import { animate, useInView } from 'framer-motion'
 import { useEffect, useRef, useState } from 'react'
+import { useReducedMotionSafe } from './useReducedMotionSafe'
 
 /** Counts up to `value` when scrolled into view. Carries the visual weight of a project thumbnail. */
 export default function MetricCounter({
@@ -19,7 +20,7 @@ export default function MetricCounter({
 }) {
   const ref = useRef<HTMLSpanElement>(null)
   const inView = useInView(ref, { once: true, margin: '-15%' })
-  const reduce = useReducedMotion()
+  const reduce = useReducedMotionSafe()
   const [display, setDisplay] = useState(0)
 
   useEffect(() => {

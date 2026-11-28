@@ -4,10 +4,10 @@ import {
   motion,
   useScroll,
   useTransform,
-  useReducedMotion,
   MotionValue,
 } from 'framer-motion'
 import { Fragment, useRef } from 'react'
+import { useReducedMotionSafe } from './useReducedMotionSafe'
 
 const bare = (w: string) => w.toLowerCase().replace(/[^a-z0-9]/g, '')
 
@@ -29,7 +29,7 @@ export default function ScrollWords({
     target: ref,
     offset: ['start 0.85', 'start 0.25'],
   })
-  const reduce = useReducedMotion()
+  const reduce = useReducedMotionSafe()
 
   const words = text.split(' ')
   const marked = new Set(highlight.map(bare))

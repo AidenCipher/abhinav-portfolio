@@ -4,10 +4,10 @@ import {
   MotionValue,
   useMotionValue,
   useMotionValueEvent,
-  useReducedMotion,
   useScroll,
 } from 'framer-motion'
 import { useEffect, useRef, useState } from 'react'
+import { useReducedMotionSafe } from './useReducedMotionSafe'
 
 /**
  * Pinned, scroll-scrubbed lever. A small weight lands on the long arm, the
@@ -265,7 +265,7 @@ function Intro() {
 }
 
 export default function LeverSequence() {
-  const reduce = useReducedMotion()
+  const reduce = useReducedMotionSafe()
   const section = useRef<HTMLElement>(null)
   const { scrollYProgress } = useScroll({
     target: section,
