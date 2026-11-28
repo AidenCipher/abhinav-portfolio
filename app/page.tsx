@@ -5,8 +5,8 @@ import MaskReveal from '@/components/motion/MaskReveal'
 import SplitText from '@/components/motion/SplitText'
 import ScrollWords from '@/components/motion/ScrollWords'
 import LeverSequence from '@/components/motion/LeverSequence'
-import MetricCounter from '@/components/motion/MetricCounter'
-import { metrics } from '@/lib/metrics'
+import LeverageCard from '@/components/motion/LeverageCard'
+import { leverage } from '@/lib/metrics'
 import { workExperience } from '@/lib/work'
 import { skills } from '@/lib/profile'
 
@@ -63,6 +63,29 @@ export default function Home() {
 
       <LeverSequence />
 
+      {/* Leverage cards — the evidence for the lever above */}
+      <section className="content-width py-24">
+        <div className="mb-16 max-w-2xl">
+          <p className="text-eyebrow uppercase text-muted mb-6">(Leverage, measured)</p>
+          <h2 className="text-headline font-medium">
+            <SplitText text="One intervention," />
+            <br />
+            <span className="text-signal">
+              <SplitText text="outsized results." delay={0.2} />
+            </span>
+          </h2>
+          <p className="text-muted mt-6 max-w-md">
+            Each outcome below started from a single, targeted change to how
+            the work was done.
+          </p>
+        </div>
+        <div className="grid md:grid-cols-2 gap-6">
+          {leverage.map((item, i) => (
+            <LeverageCard key={`${item.org}-${item.label}`} item={item} index={i} />
+          ))}
+        </div>
+      </section>
+
       {/* Selected work */}
       <section className="content-width py-24 mt-20">
         <div className="flex items-baseline justify-between mb-16">
@@ -100,33 +123,6 @@ export default function Home() {
             </li>
           ))}
         </ul>
-      </section>
-
-      {/* Metrics wall — stands in for project imagery */}
-      <section className="content-width py-24">
-        <p className="text-eyebrow uppercase text-muted mb-12">(Outcomes)</p>
-        <div className="grid gap-16 md:gap-24">
-          {metrics.map((m) => (
-            <div
-              key={m.label}
-              className="grid md:grid-cols-[1fr_auto] gap-4 md:gap-12 items-end border-b border-paper/15 pb-8"
-            >
-              <div>
-                <MetricCounter
-                  value={m.value}
-                  prefix={m.prefix}
-                  suffix={m.suffix}
-                  className="text-metric font-medium text-signal block"
-                />
-                <p className="text-2xl md:text-3xl font-medium mt-2">{m.label}</p>
-              </div>
-              <div className="md:text-right md:max-w-sm">
-                <p className="text-eyebrow uppercase text-muted mb-2">{m.org}</p>
-                <p className="text-muted">{m.context}</p>
-              </div>
-            </div>
-          ))}
-        </div>
       </section>
 
       {/* Statement */}

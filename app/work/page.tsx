@@ -2,6 +2,8 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import MaskReveal from '@/components/motion/MaskReveal'
 import SplitText from '@/components/motion/SplitText'
+import LeverageCard from '@/components/motion/LeverageCard'
+import { leverage } from '@/lib/metrics'
 import { workExperience } from '@/lib/work'
 
 export const metadata: Metadata = {
@@ -58,6 +60,18 @@ export default function Work() {
                 {experience.highlight}
               </p>
             )}
+
+            {(() => {
+              const cards = leverage.filter((l) => experience.company.startsWith(l.org))
+              if (!cards.length) return null
+              return (
+                <div className="grid md:grid-cols-2 gap-6 mb-16">
+                  {cards.map((item, i) => (
+                    <LeverageCard key={item.label} item={item} index={i} />
+                  ))}
+                </div>
+              )
+            })()}
 
             <ul className="grid md:grid-cols-2 gap-x-12 gap-y-10">
               {experience.projects.map((project, projIndex) => (
